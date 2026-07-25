@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juh Simei Ateliê — Costura Criativa e Bordados</title>
+<meta name="description" content="Enxovais e acessórios de bebê bordados à mão, sob medida. Juh Simei Ateliê — costura criativa e bordados personalizados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Petit+Formal+Script&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --linen:#F2EEE4;
+    --linen-light:#FBF9F3;
+    --ink:#33312B;
+    --ink-soft:#5C594E;
+    --sage:#8B9A7C;
+    --sage-deep:#6C7A5C;
+    --blue:#A7BFCE;
+    --blush:#E3B9B7;
+    --line:rgba(51,49,43,0.16);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--linen);
+    color:var(--ink);
+    font-family:'Jost',sans-serif;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:400;
+    margin:0;
+    letter-spacing:0.01em;
+  }
+
+  .script{
+    font-family:'Petit Formal Script',cursive;
+    font-weight:400;
+  }
+
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px;
+    height:1px;
+    background:var(--sage-deep);
+    display:inline-block;
+  }
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- stitch signature ---------- */
+  .stitch{
+    width:100%;
+    height:22px;
+    display:block;
+    overflow:visible;
+  }
+  .stitch path{
+    fill:none;
+    stroke:var(--sage);
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-dasharray:9 10;
+    stroke-dashoffset:1000;
+    transition:stroke-dashoffset 1.4s ease;
+  }
+  .stitch.in path{ stroke-dashoffset:0; }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    background:rgba(242,238,228,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1120px;
+    margin:0 auto;
+    padding:16px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Petit Formal Script',cursive;
+    font-size:1.5rem;
+    color:var(--ink);
+    text-decoration:none;
+  }
+  .brand img{
+    width:38px;height:38px;border-radius:50%;object-fit:cover;
+    border:1px solid var(--line);
+  }
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+    margin:0;
+    padding:0;
+  }
+  nav ul a{
+    text-decoration:none;
+    font-size:0.85rem;
+    letter-spacing:0.03em;
+    color:var(--ink-soft);
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav ul a svg{
+    position:absolute;
+    left:0; bottom:-1px;
+    width:100%; height:6px;
+    overflow:visible;
+  }
+  nav ul a svg path{
+    fill:none;
+    stroke:var(--sage-deep);
+    stroke-width:1.5;
+    stroke-dasharray:4 4;
+    stroke-dashoffset:40;
+    transition:stroke-dashoffset .4s ease;
+  }
+  nav ul a:hover svg path{ stroke-dashoffset:0; }
+  .nav-cta{
+    display:none;
+  }
+  .menu-btn{ display:none; }
+
+  @media (max-width:760px){
+    nav ul{ display:none; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:150px 0 70px;
+    position:relative;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,5vw,3.6rem);
+    line-height:1.05;
+    color:var(--ink);
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--sage-deep);
+  }
+  .hero p.lede{
+    margin-top:22px;
+    font-size:1.05rem;
+    color:var(--ink-soft);
+    max-width:44ch;
+    line-height:1.65;
+  }
+  .thread-row{
+    display:flex;
+    gap:10px;
+    margin-top:26px;
+  }
+  .thread-row span{
+    width:14px;height:14px;border-radius:50%;
+    display:inline-block;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08);
+  }
+  .cta-row{
+    margin-top:34px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    background:var(--ink);
+    color:var(--linen-light);
+    padding:14px 26px;
+    border-radius:2px;
+    text-decoration:none;
+    font-size:0.88rem;
+    letter-spacing:0.04em;
+    transition:background .25s ease, transform .25s ease;
+  }
+  .btn:hover{ background:var(--sage-deep); transform:translateY(-1px); }
+  .btn.ghost{
+    background:none;
+    color:var(--ink);
+    border:1px solid var(--line);
+  }
+  .btn.ghost:hover{ background:rgba(51,49,43,0.05); }
+
+  .hero-collage{
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .hero-collage img{
+    border-radius:2px;
+    object-fit:cover;
+    width:100%;
+    height:100%;
+  }
+  .hero-collage .a{ grid-row:1/3; height:100%; aspect-ratio:4/5.4; }
+  .hero-collage .b{ aspect-ratio:4/3; align-self:end; }
+  .hero-collage .c{ aspect-ratio:4/3.6; }
+  .hero-collage::before{
+    content:'';
+    position:absolute;
+    inset:-14px;
+    border:1px dashed var(--sage);
+    border-radius:2px;
+    opacity:0.55;
+    pointer-events:none;
+  }
+
+  /* ---------- section shells ---------- */
+  section{ padding:88px 0; }
+  .section-head{
+    max-width:640px;
+    margin-bottom:48px;
+  }
+  .section-head h2{
+    font-size:clamp(2rem,3.4vw,2.6rem);
+    margin-top:14px;
+    line-height:1.15;
+  }
+  .section-head p{
+    margin-top:16px;
+    color:var(--ink-soft);
+    line-height:1.7;
+    font-size:1rem;
+  }
+
+  /* ---------- about ---------- */
+  .about{
+    background:var(--linen-light);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .about .wrap{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:60px;
+    align-items:center;
+  }
+  .about blockquote{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:1.5rem;
+    line-height:1.5;
+    margin:0 0 22px;
+    color:var(--ink);
+  }
+  .about-stats{
+    display:flex;
+    gap:36px;
+    margin-top:30px;
+  }
+  .about-stats div strong{
+    display:block;
+    font-family:'Fraunces',serif;
+    font-size:1.8rem;
+    color:var(--sage-deep);
+  }
+  .about-stats div span{
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    letter-spacing:0.03em;
+  }
+  .about-photo{
+    position:relative;
+  }
+  .about-photo img{
+    border-radius:2px;
+    width:100%;
+  }
+  .about-photo .tag{
+    position:absolute;
+    bottom:-18px; left:-18px;
+    background:var(--linen-light);
+    border:1px solid var(--line);
+    padding:12px 18px;
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    font-style:italic;
+    font-family:'Fraunces',serif;
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery-grid{
+    columns:3 260px;
+    column-gap:18px;
+  }
+  .piece{
+    position:relative;
+    overflow:hidden;
+    border-radius:2px;
+    break-inside:avoid;
+    margin-bottom:18px;
+  }
+  .piece img{
+    width:100%;height:auto;display:block;
+    transition:transform .6s ease;
+  }
+  .piece:hover img{ transform:scale(1.06); }
+  .piece::after{
+    content:'';
+    position:absolute; inset:8px;
+    border:1px dashed rgba(251,249,243,0.0);
+    transition:border-color .3s ease;
+    pointer-events:none;
+  }
+  .piece:hover::after{ border-color:rgba(251,249,243,0.75); }
+  .piece .cap{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    padding:14px 16px 12px;
+    background:linear-gradient(to top, rgba(51,49,43,0.72), rgba(51,49,43,0));
+    color:#fff;
+    font-size:0.82rem;
+    letter-spacing:0.02em;
+    transform:translateY(6px);
+    opacity:0;
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .piece:hover .cap{ opacity:1; transform:translateY(0); }
+
+  /* ---------- services ---------- */
+  .services{
+    background:var(--linen-light);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .svc-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .svc-card{
+    background:var(--linen-light);
+    padding:38px 30px;
+  }
+  .svc-card .dot{
+    width:10px;height:10px;border-radius:50%;
+    margin-bottom:22px;
+  }
+  .svc-card h3{
+    font-size:1.25rem;
+    margin-bottom:12px;
+  }
+  .svc-card p{
+    color:var(--ink-soft);
+    line-height:1.65;
+    font-size:0.92rem;
+  }
+
+  /* ---------- process ---------- */
+  .process-line{
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:40px;
+    margin-top:10px;
+  }
+  .process-line svg.thread{
+    position:absolute;
+    top:19px; left:0; right:0;
+    width:100%; height:20px;
+    z-index:0;
+  }
+  .process-line svg.thread path{
+    fill:none;
+    stroke:var(--sage);
+    stroke-width:1.6;
+    stroke-dasharray:7 8;
+    stroke-dashoffset:900;
+    transition:stroke-dashoffset 1.8s ease;
+  }
+  .process-line.in svg.thread path{ stroke-dashoffset:0; }
+  .step{
+    position:relative;
+    z-index:1;
+  }
+  .step .num{
+    width:40px;height:40px;
+    border-radius:50%;
+    background:var(--linen);
+    border:1px solid var(--sage);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    color:var(--sage-deep);
+    margin-bottom:20px;
+  }
+  .step h3{
+    font-size:1.1rem;
+    margin-bottom:10px;
+  }
+  .step p{
+    color:var(--ink-soft);
+    font-size:0.92rem;
+    line-height:1.6;
+  }
+
+  /* ---------- contact ---------- */
+  .contact{
+    text-align:center;
+  }
+  .contact .wrap{
+    max-width:640px;
+  }
+  .contact h2{
+    font-size:clamp(2rem,4vw,2.8rem);
+    margin-top:16px;
+  }
+  .contact p{
+    color:var(--ink-soft);
+    margin-top:18px;
+    line-height:1.7;
+  }
+  .contact .cta-row{ justify-content:center; margin-top:32px; }
+  .socials{
+    margin-top:26px;
+    display:flex;
+    gap:22px;
+    justify-content:center;
+    font-size:0.85rem;
+  }
+  .socials a{
+    text-decoration:none;
+    color:var(--ink-soft);
+    border-bottom:1px solid var(--line);
+    padding-bottom:2px;
+  }
+  .socials a:hover{ color:var(--sage-deep); border-color:var(--sage-deep); }
+
+  footer{
+    padding:34px 0;
+    border-top:1px solid var(--line);
+    text-align:center;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    letter-spacing:0.02em;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{ opacity:1; transform:none; }
+
+  @media (max-width:900px){
+    .hero .wrap{ grid-template-columns:1fr; }
+    .hero{ padding-top:120px; }
+    .about .wrap{ grid-template-columns:1fr; }
+    .about-photo{ order:-1; }
+    .gallery-grid{ columns:2 220px; }
+    .svc-grid{ grid-template-columns:1fr; }
+    .process-line{ grid-template-columns:1fr; gap:30px; }
+    .process-line svg.thread{ display:none; }
+  }
+  @media (max-width:480px){
+    .gallery-grid{ columns:1; gap:12px; }
+    .piece{ margin-bottom:12px; }
+    .wrap{ padding:0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="brand"><img src="images/logo.jpg" alt="Juh Simei Ateliê"> Juh Simei</a>
+    <nav>
+      <ul>
+        <li><a href="#sobre">Sobre<svg viewBox="0 0 100 6" preserveAspectRatio="none"><path d="M0,3 L100,3"/></svg></a></li>
+        <li><a href="#galeria">Trabalhos<svg viewBox="0 0 100 6" preserveAspectRatio="none"><path d="M0,3 L100,3"/></svg></a></li>
+        <li><a href="#servicos">Serviços<svg viewBox="0 0 100 6" preserveAspectRatio="none"><path d="M0,3 L100,3"/></svg></a></li>
+        <li><a href="#como-funciona">Como funciona<svg viewBox="0 0 100 6" preserveAspectRatio="none"><path d="M0,3 L100,3"/></svg></a></li>
+      </ul>
+    </nav>
+    <a class="btn" style="padding:10px 20px;font-size:.8rem" href="https://wa.me/5517996624659" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Costura criativa &amp; bordados · Bebê</p>
+        <h1>Cada ponto conta<br>a chegada de <em>alguém</em>.</h1>
+        <p class="lede">Enxovais, mantas e acessórios bordados à mão, feitos sob medida para o universo do seu bebê — com o nome, as cores e os detalhes que só a sua história tem.</p>
+        <div class="thread-row" aria-hidden="true">
+          <span style="background:var(--blue)"></span>
+          <span style="background:var(--blush)"></span>
+          <span style="background:var(--sage)"></span>
+          <span style="background:#D8CBB0"></span>
+          <span style="background:#C7A9A3"></span>
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="https://wa.me/5517996624659" target="_blank" rel="noopener">Fazer um pedido</a>
+          <a class="btn ghost" href="#galeria">Ver os trabalhos</a>
+        </div>
+      </div>
+      <div class="hero-collage reveal">
+        <img class="a" src="images/enxoval-victor-completo.jpg" alt="Enxoval bordado personalizado, tema safári, para o bebê Victor">
+        <img class="b" src="images/kit-berco-miguel-almofadas.jpg" alt="Kit berço bordado para o bebê Miguel">
+        <img class="c" src="images/manta-fraldas-coelhinha.jpg" alt="Manta de bebê bordada com coelhinha">
+      </div>
+    </div>
+  </section>
+
+  <svg class="stitch" viewBox="0 0 1120 22" preserveAspectRatio="none"><path d="M0,11 L1120,11"/></svg>
+
+  <!-- ABOUT -->
+  <section class="about" id="sobre">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">O ateliê</p>
+        <blockquote>&ldquo;Cada linha é escolhida a dedo — como se eu estivesse bordando para o meu próprio bebê.&rdquo;</blockquote>
+        <p style="color:var(--ink-soft);line-height:1.7">Sou a Juh, e há anos transformo tecido, linha e agulha em enxovais que carregam significado. No Juh Simei Ateliê, cada peça nasce de uma conversa: o nome do bebê, as cores do quartinho, o bichinho ou personagem favorito da família. Do risco ao acabamento, tudo é feito à mão, com carinho — para durar como lembrança.</p>
+        <div class="about-stats">
+          <div><strong>27+</strong><span>peças &amp; enxovais entregues</span></div>
+          <div><strong>100%</strong><span>bordado &amp; sob medida</span></div>
+          <div><strong>1:1</strong><span>atendimento personalizado</span></div>
+        </div>
+      </div>
+      <div class="about-photo reveal">
+        <img src="images/fraldas-aurora-nossa-senhora.jpg" alt="Fraldas de boca bordadas com imagem sacra, para a bebê Aurora">
+        <div class="tag">— feito à mão, com carinho</div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="stitch" viewBox="0 0 1120 22" preserveAspectRatio="none"><path d="M0,11 L1120,11"/></svg>
+
+  <!-- GALLERY -->
+  <section id="galeria">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Trabalhos recentes</p>
+        <h2>Peças que viram parte da história de cada bebê</h2>
+        <p>Uma seleção de enxovais e acessórios bordados, feitos sob encomenda para famílias que quiseram algo só delas.</p>
+      </div>
+      <div class="gallery-grid reveal">
+        <div class="piece"><img src="images/enxoval-victor-completo.jpg" alt="Enxoval safári completo bordado, bebê Victor" loading="lazy"><div class="cap">Enxoval Safári completo · Victor</div></div>
+        <div class="piece"><img src="images/fraldas-aurora-nossa-senhora.jpg" alt="Fraldas bordadas com imagem sacra, bebê Aurora" loading="lazy"><div class="cap">Fraldas Devoção · Aurora</div></div>
+        <div class="piece"><img src="images/kit-berco-miguel-almofadas.jpg" alt="Kit berço bordado tema safári, bebê Miguel" loading="lazy"><div class="cap">Kit Berço Safári · Miguel</div></div>
+        <div class="piece"><img src="images/fraldas-thomas-astronauta.jpg" alt="Fraldas bordadas tema astronauta, bebê Thomás" loading="lazy"><div class="cap">Fraldas Astronauta · Thomás</div></div>
+        <div class="piece"><img src="images/toalha-livia-maria-stitch.jpg" alt="Toalha bordada Stitch e Lilo, bebê Lívia Maria" loading="lazy"><div class="cap">Toalha Stitch &amp; Lilo · Lívia Maria</div></div>
+        <div class="piece"><img src="images/enxoval-julio-leao.jpg" alt="Enxoval completo tema leãozinho, bebê Júlio" loading="lazy"><div class="cap">Enxoval Leãozinho · Júlio</div></div>
+        <div class="piece"><img src="images/manta-fraldas-coelhinha.jpg" alt="Manta e fraldas bordadas coelhinha, tema rosa" loading="lazy"><div class="cap">Manta &amp; Fraldas Coelhinha</div></div>
+        <div class="piece"><img src="images/robe-victor-hipopotamo.jpg" alt="Robe de banho bordado hipopótamo, bebê Victor" loading="lazy"><div class="cap">Robe de Banho Hipopótamo · Victor</div></div>
+        <div class="piece"><img src="images/fraldas-medelyn-borboletas.jpg" alt="Fraldas bordadas borboletas, bebê Medelyn" loading="lazy"><div class="cap">Fraldas Borboletas · Medelyn</div></div>
+        <div class="piece"><img src="images/toalhas-pedro-henrique.jpg" alt="Toalhas bordadas dinossauro e leãozinho, bebê Pedro Henrique" loading="lazy"><div class="cap">Toalhas Dino &amp; Leão · Pedro Henrique</div></div>
+        <div class="piece"><img src="images/kit-passarinho-pequeno-amor.jpg" alt="Kit passarinho bordado, pequeno grande amor" loading="lazy"><div class="cap">Kit Passarinho &ldquo;Pequeno Grande Amor&rdquo;</div></div>
+        <div class="piece"><img src="images/fraldas-victor-v.jpg" alt="Fraldas monograma safári, bebê Victor" loading="lazy"><div class="cap">Fraldas Monograma Safári · Victor</div></div>
+        <div class="piece"><img src="images/toalha-banho-victor-elefante.jpg" alt="Toalha de banho bordada elefantinho, bebê Victor" loading="lazy"><div class="cap">Toalha de Banho Elefantinho · Victor</div></div>
+        <div class="piece"><img src="images/fraldas-m-florais.jpg" alt="Fraldas monograma florais em tons pastel" loading="lazy"><div class="cap">Fraldas Monograma Floral</div></div>
+        <div class="piece"><img src="images/fralda-jaqueline-brasao.jpg" alt="Fralda bordada brasão floral, bebê Jaqueline" loading="lazy"><div class="cap">Fralda Brasão Floral · Jaqueline</div></div>
+        <div class="piece"><img src="images/conjunto-maite-completo.jpg" alt="Conjunto completo de fraldas bordadas, bebê Maitê" loading="lazy"><div class="cap">Conjunto completo · Maitê</div></div>
+        <div class="piece"><img src="images/manta-fralda-victor-laco.jpg" alt="Manta e fralda com laço azul, bebê Victor" loading="lazy"><div class="cap">Manta &amp; Fralda com laço · Victor</div></div>
+        <div class="piece"><img src="images/kit-berco-miguel-rolinho.jpg" alt="Kit berço com rolinho monograma, bebê Miguel" loading="lazy"><div class="cap">Kit Berço Monograma · Miguel</div></div>
+        <div class="piece"><img src="images/fraldas-maite-coroa.jpg" alt="Fraldas bordadas coroa floral, bebê Maitê" loading="lazy"><div class="cap">Fraldas Coroa Floral · Maitê</div></div>
+        <div class="piece"><img src="images/detalhe-bordado-floral.jpg" alt="Detalhe de bordado floral em tons pastel" loading="lazy"><div class="cap">Detalhe de bordado floral</div></div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="stitch" viewBox="0 0 1120 22" preserveAspectRatio="none"><path d="M0,11 L1120,11"/></svg>
+
+  <!-- SERVICES -->
+  <section class="services" id="servicos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">O que eu faço</p>
+        <h2>Costura criativa e bordados, do zero ao acabamento</h2>
+      </div>
+      <div class="svc-grid reveal">
+        <div class="svc-card">
+          <div class="dot" style="background:var(--blue)"></div>
+          <h3>Enxovais personalizados</h3>
+          <p>Kits de maternidade completos — mantas, toalhas, fraldas de boca e babadores — combinando tecido, cor e bordado com o tema escolhido pela família.</p>
+        </div>
+        <div class="svc-card">
+          <div class="dot" style="background:var(--blush)"></div>
+          <h3>Bordados sob encomenda</h3>
+          <p>Nome, monograma, bichinho ou personagem bordado à mão ou em máquina, com acabamento fino em peças já prontas ou feitas do zero.</p>
+        </div>
+        <div class="svc-card">
+          <div class="dot" style="background:var(--sage)"></div>
+          <h3>Acessórios para o bebê</h3>
+          <p>Kits berço, almofadas, fraldas de pano e mantinhas — pequenos detalhes que completam o enxoval e o quartinho.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="como-funciona">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Como funciona</p>
+        <h2>Do primeiro contato ao ponto final</h2>
+        <p>Um processo simples e acompanhado de perto, para o enxoval sair exatamente como você imaginou.</p>
+      </div>
+      <div class="process-line reveal">
+        <svg class="thread" viewBox="0 0 900 20" preserveAspectRatio="none"><path d="M20,10 L880,10"/></svg>
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Conversa &amp; escolha</h3>
+          <p>Você me conta o nome do bebê, o tema e as cores — pelo WhatsApp, com fotos de referência se quiser.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Risco &amp; bordado</h3>
+          <p>Defino o desenho, escolho tecidos e linhas, e bordo cada peça à mão com cuidado no detalhe.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Acabamento &amp; entrega</h3>
+          <p>Finalizo, embalo com carinho e combino a entrega ou retirada — pronto para receber o bebê.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="stitch" viewBox="0 0 1120 22" preserveAspectRatio="none"><path d="M0,11 L1120,11"/></svg>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contato">
+    <div class="wrap">
+      <p class="eyebrow" style="justify-content:center">Vamos bordar essa história</p>
+      <h2>Peça o enxoval do seu bebê</h2>
+      <p>Me chama no WhatsApp e conta como você imagina o enxoval — respondo com orçamento e prazo certinhos para a sua data.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://wa.me/5517996624659" target="_blank" rel="noopener">(17) 99662-4659 · WhatsApp</a>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/juhsimeiatelie" target="_blank" rel="noopener">@juhsimeiatelie no Instagram</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Juh Simei Ateliê — Costura Criativa e Bordados · feito à mão, com carinho
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+      }
+    });
+  },{threshold:0.2});
+
+  document.querySelectorAll('.reveal, .stitch, .process-line').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
